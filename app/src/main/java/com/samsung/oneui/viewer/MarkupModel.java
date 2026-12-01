@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Pure Native Vector Annotation & PDF Page Model for Samsung Viewer Android.
+ * Pure Native Vector Annotation & PDF Page Model for Viewer Android.
  * Supports: pen, hl (highlighter), line, arrow, rect, ellipse, text, redact, sign.
  */
 public final class MarkupModel {

@@ -1085,11 +1085,11 @@ public final class Docs {
             for (String nm : names) {
                 if (z.getEntry(nm) != null) {
                     return "<div class=\"docx\" style=\"text-align:center\">" + imgTag(z, nm, "max-width:100%")
-                            + "<p class=\"muted\">Apple iWork 문서는 미리보기 이미지만 표시합니다.</p></div>";
+                            + "<p class=\"muted\">Pages/Keynote/Numbers 문서는 미리보기 이미지만 표시합니다.</p></div>";
                 }
             }
         }
-        throw new Exception("미리보기 이미지가 없는 iWork 문서입니다.");
+        throw new Exception("미리보기 이미지가 없는 문서입니다.");
     }
 
     // ---------- RTF ----------

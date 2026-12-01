@@ -1,11 +1,11 @@
-# 삼성 뷰어 Android — PC 기능 대조 / 인계 (2026-11-14)
+# 뷰어 Android — PC 기능 대조 / 인계 (2026-11-14)
 
-현재 버전: **9.5 Book 2.0.9** (versionCode 209), Android 앱 표시 이름 **뷰어**. Android 8.0(API 26) 이상.
-`build.ps1`로 서명 APK를 만들며 기존 `keystore.jks`를 유지한다. APK는 프로젝트 최상위 `SamsungViewer_Android.apk`와 이 폴더 및 `dist/SamsungViewer.apk`에 복사된다.
+현재 버전: **9.5 A1A2** (versionCode 225), Android 앱 표시 이름 **뷰어**. Android 8.0(API 26) 이상.
+`build.ps1`로 서명 APK를 만들며 기존 `keystore.jks`를 유지한다. APK는 프로젝트 최상위 `Viewer_Android.apk`와 이 폴더 및 `dist/Viewer_Android.apk`에 복사된다.
 
 ## 2.0.9 — 사용자 사진 기준 시작 화면 / 모바일 배치 / 원본 해상도
 
-- 새로 실행하면 샘플 파일을 자동으로 열지 않는다. 사진의 회색 작업 영역, 흰색 중앙 카드, 원본 512px 아이콘, Samsung Viewer 제목, 세 가지 동작을 네이티브 Android 뷰로 배치했다. 런처·Android 앱 정보의 이름은 **뷰어**다.
+- 새로 실행하면 샘플 파일을 자동으로 열지 않는다. 사진의 회색 작업 영역, 흰색 중앙 카드, 원본 512px 아이콘, Viewer 제목, 세 가지 동작을 네이티브 Android 뷰로 배치했다. 런처·Android 앱 정보의 이름은 **뷰어**다.
 - 기본 파일 열기·상단 폴더·Ctrl+O는 모두 `ACTION_OPEN_DOCUMENT` 시스템 선택기다. 기존 자체 파일 고르기 대화상자를 제거했다. 폴더 열기는 `ACTION_OPEN_DOCUMENT_TREE`, 앱 전용 캡처/백업 목록은 간단한 네이티브 목록이다.
 - 다중 파일 드롭: 위치 강조, content/file URI 중복 제거, 작업 복사가 끝난 뒤 임시 드롭 권한 해제. 변경 내용 보호에서 취소하거나 Activity가 종료되어도 한 번만 해제한다. 확장자가 없는 사진 URI는 제공자의 MIME으로 확장자를 붙인다.
 - 화면 캡처는 Android의 MediaProjection 동의 → 일회성 foreground service → PNG 열기로 연결했다. 거부하면 서비스를 시작하지 않는다. 캡처 크기를 임의로 4096px로 줄이지 않는다.

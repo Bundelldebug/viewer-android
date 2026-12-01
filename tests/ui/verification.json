@@ -1,12 +1,12 @@
 ﻿{
-    "version":  "9.5.4",
+    "version":  "9.5 A1A2",
     "appName":  "뷰어",
     "nativeGraphics":  true,
     "androidApi":  34,
     "physicalDevice":  false,
     "tests":  25,
     "passed":  true,
-    "checkedAt":  "2026-11-28T21:37:10.5274973+09:00",
+    "checkedAt":  "2026-12-01T20:03:12.8956897+09:00",
     "screenshots":  [
                         "editor-320.png",
                         "editor-840.png",

@@ -27,7 +27,7 @@ import java.util.Set;
 
 /**
  * Pure Native Android Video & Audio Player View.
- * Uses Android VideoView + MediaPlayer with a custom One UI 9.5 transport bar.
+ * Uses Android VideoView + MediaPlayer with a custom floating transport bar.
  */
 public final class NativeMediaView extends FrameLayout {
 
@@ -105,7 +105,7 @@ public final class NativeMediaView extends FrameLayout {
         aclp.gravity = Gravity.CENTER;
         addView(audioCard, aclp);
 
-        // Bottom One UI Floating Transport Bar
+        // Bottom Floating Transport Bar
         LinearLayout bar = new LinearLayout(context);
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setGravity(Gravity.CENTER_VERTICAL);

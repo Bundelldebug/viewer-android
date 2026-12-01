@@ -73,7 +73,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Samsung Viewer Android (9.5.3) rebuilt cleanly on Prism Music Android's Liquid Glass UI engine:
+ * Viewer Android (9.5 A1A2) built on a native Liquid Glass UI engine:
  * - True AGSL Liquid Glass Backdrop + Header + Dock (draggable magnifying refractive lens + real-time active accent clipping)
  * - Press-to-expand icon regions + drop-morphing GlassMenu context menus & sheets
  * - Full Viewer feature parity: Image / Animated GIF / Multi-page PDF / Office & HWP / Media / Markup / Edit / OCR / Print / Export / Capture / Drag-and-drop.

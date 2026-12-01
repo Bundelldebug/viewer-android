@@ -32,7 +32,7 @@ final class Ui {
     static int screenW, screenH;
     static int statusInset, navInset, imeInset;
 
-    // Default Viewer Samsung Blue, plus all Prism accent presets
+    // Default Viewer Blue and accent presets
     static final int ACCENT_DEFAULT = 0xFF0381FE;
     static int ACCENT = ACCENT_DEFAULT;
     static final String[] ACCENT_KEYS = {"blue", "red", "violet", "teal", "green", "orange", "pink", "dynamic"};
@@ -43,11 +43,11 @@ final class Ui {
     static final TimeInterpolator DECEL = new PathInterpolator(0.05f, 0.7f, 0.1f, 1f);
     static final TimeInterpolator STANDARD = new PathInterpolator(0.2f, 0f, 0f, 1f);
     static final TimeInterpolator ACCEL = new PathInterpolator(0.3f, 0f, 0.8f, 0.15f);
-    static final TimeInterpolator ONEUI_RECOIL_PRESS = new PathInterpolator(0f, 0f, 1f, 1f);
-    static final TimeInterpolator ONEUI_RECOIL_RELEASE = new PathInterpolator(0.22f, 0.25f, 0f, 1f);
-    static final TimeInterpolator ONEUI_SINE_80 = new PathInterpolator(0.33f, 0f, 0.20f, 1f);
-    static final TimeInterpolator ONEUI_SINE_90 = new PathInterpolator(0.33f, 0f, 0.10f, 1f);
-    static final TimeInterpolator ONEUI_POPUP_ENTER = new PathInterpolator(0.365f, 0.483f, 0f, 1.215f);
+    static final TimeInterpolator RECOIL_PRESS = new PathInterpolator(0f, 0f, 1f, 1f);
+    static final TimeInterpolator RECOIL_RELEASE = new PathInterpolator(0.22f, 0.25f, 0f, 1f);
+    static final TimeInterpolator SINE_80 = new PathInterpolator(0.33f, 0f, 0.20f, 1f);
+    static final TimeInterpolator SINE_90 = new PathInterpolator(0.33f, 0f, 0.10f, 1f);
+    static final TimeInterpolator POPUP_ENTER = new PathInterpolator(0.365f, 0.483f, 0f, 1.215f);
 
     static Typeface regular, medium, semibold, bold, heavy;
 
@@ -126,7 +126,7 @@ final class Ui {
         return minD >= 600 && (maxD / Math.max(1f, minD)) <= 1.45f;
     }
 
-    // ---- Prism A & One UI 9.5 G palette ----
+    // ---- Style A & G palette ----
     static int bg() { return dark ? (gStyle ? 0xFF010102 : 0xFF000000) : (gStyle ? 0xFFF2F2F5 : 0xFFFFFFFF); }
     static int groupedBg() { return dark ? (gStyle ? 0xFF010102 : 0xFF000000) : (gStyle ? 0xFFF2F2F5 : 0xFFF2F2F7); }
     static int card() { return dark ? (gStyle ? 0xFF17171A : 0xFF1C1C1E) : 0xFFFFFFFF; }
@@ -208,13 +208,13 @@ final class Ui {
                 case MotionEvent.ACTION_DOWN:
                     view.animate().scaleX(scale).scaleY(scale)
                             .setDuration(gStyle ? 100 : 140)
-                            .setInterpolator(gStyle ? ONEUI_RECOIL_PRESS : STANDARD).start();
+                            .setInterpolator(gStyle ? RECOIL_PRESS : STANDARD).start();
                     break;
                 case MotionEvent.ACTION_UP:
                 case MotionEvent.ACTION_CANCEL:
                     view.animate().scaleX(1f).scaleY(1f)
                             .setDuration(gStyle ? 350 : 420)
-                            .setInterpolator(gStyle ? ONEUI_RECOIL_RELEASE : new Overshoot(1.6f)).start();
+                            .setInterpolator(gStyle ? RECOIL_RELEASE : new Overshoot(1.6f)).start();
                     break;
             }
             return false;

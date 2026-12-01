@@ -2,13 +2,13 @@ $ErrorActionPreference = "Stop"
 
 $ProjectRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 $DistDir = Join-Path $ProjectRoot "dist"
-$TopApk = Join-Path (Split-Path -Parent $ProjectRoot) "SamsungViewer_Android.apk"
+$TopApk = Join-Path (Split-Path -Parent $ProjectRoot) "Viewer_Android.apk"
 
 # Use an ASCII-safe staging path so native C++ SDK tools (aapt2 / zipalign) never fail on Korean folder names
-$StageRoot = Join-Path $env:LOCALAPPDATA "Temp\SamsungViewer_Android_Build"
+$StageRoot = Join-Path $env:LOCALAPPDATA "Temp\Viewer_Android_Build"
 $StageRoot = [IO.Path]::GetFullPath($StageRoot)
-$ExpectedStage = [IO.Path]::GetFullPath((Join-Path $env:LOCALAPPDATA 'Temp\SamsungViewer_Android_Build'))
-if ($StageRoot -ne $ExpectedStage -or (Split-Path $StageRoot -Leaf) -ne 'SamsungViewer_Android_Build') { throw 'Unsafe staging path' }
+$ExpectedStage = [IO.Path]::GetFullPath((Join-Path $env:LOCALAPPDATA 'Temp\Viewer_Android_Build'))
+if ($StageRoot -ne $ExpectedStage -or (Split-Path $StageRoot -Leaf) -ne 'Viewer_Android_Build') { throw 'Unsafe staging path' }
 if (Test-Path -LiteralPath $StageRoot) { Remove-Item -LiteralPath $StageRoot -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $StageRoot | Out-Null
 
@@ -134,17 +134,16 @@ if (Test-Path $PersistKeystore) {
 } else {
     & $KeyTool -genkeypair -v `
         -keystore $Keystore `
-        -alias samsungviewer `
+        -alias viewer `
         -keyalg RSA -keysize 2048 -validity 10000 `
         -storepass android -keypass android `
-        -dname "CN=Samsung Viewer, OU=OneUI, O=Samsung, L=Seoul, S=Seoul, C=KR"
+        -dname "CN=Viewer, OU=Mobile, O=Independent, L=Seoul, S=Seoul, C=KR"
     Copy-Item $Keystore $PersistKeystore -Force
 }
 
-$SignedApk = Join-Path $BuildDir "SamsungViewer.apk"
+$SignedApk = Join-Path $BuildDir "Viewer_Android.apk"
 & $ApkSigner sign `
     --ks $Keystore `
-    --ks-key-alias samsungviewer `
     --ks-pass pass:android `
     --key-pass pass:android `
     --out $SignedApk `
@@ -154,10 +153,10 @@ if ($LASTEXITCODE -ne 0) { throw "apksigner failed" }
 & $ApkSigner verify --verbose $SignedApk
 if ($LASTEXITCODE -ne 0) { throw "apksigner verify failed" }
 
-$FinalApk = Join-Path $DistDir "SamsungViewer.apk"
+$FinalApk = Join-Path $DistDir "Viewer_Android.apk"
 Copy-Item $SignedApk $FinalApk -Force
 Copy-Item $SignedApk $TopApk -Force
-Copy-Item $SignedApk (Join-Path $ProjectRoot 'SamsungViewer_Android.apk') -Force
+Copy-Item $SignedApk (Join-Path $ProjectRoot 'Viewer_Android.apk') -Force
 Get-FileHash $FinalApk -Algorithm SHA256 | Format-List
 
 $SizeMB = [Math]::Round((Get-Item $FinalApk).Length / 1MB, 2)

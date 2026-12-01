@@ -43,7 +43,7 @@ if ($LASTEXITCODE -ne 0) { throw 'UI test compilation failed' }
 $RuntimeClasspath = (@($AppClasses,$TestClasses) + $RuntimeJars) -join ';'
 # The Windows native renderer opens ICU/fonts with narrow paths. Keep only its
 # disposable files in an ASCII temp path; sources and dependency cache stay here.
-$NativeTemp = Join-Path $env:TEMP 'OneUIViewerUiNative'
+$NativeTemp = Join-Path $env:TEMP 'ViewerUiNative'
 if ($NativeTemp -match '[^\x00-\x7F]') { throw 'Native graphics checks need an ASCII TEMP path' }
 New-Item -ItemType Directory -Force -Path $NativeTemp | Out-Null
 $AssetApk = Join-Path $NativeTemp 'viewer-test-assets.apk'
@@ -60,7 +60,7 @@ try {
 & (Join-Path $JavaHome 'bin/java.exe') '--add-opens=java.base/java.io=ALL-UNNAMED' "-Duser.home=$Cache/home" "-Dmaven.repo.local=$Cache/m2" "-Djava.io.tmpdir=$NativeTemp" "-XX:ErrorFile=$NativeTemp/hs_err_pid%p.log" '-Drobolectric.dependency.repo.url=https://repo.maven.apache.org/maven2' "-Dviewer.assets=$AssetApk" "-Dviewer.output=$Cache/output" -cp $RuntimeClasspath org.junit.runner.JUnitCore com.samsung.oneui.viewer.ViewerUiTest | Tee-Object -FilePath (Join-Path $Cache 'junit.log')
 if ($LASTEXITCODE -ne 0) { throw 'Native Android UI checks failed' }
 $Report = [ordered]@{
-    version='9.5 A1A1';appName='뷰어';nativeGraphics=$true;androidApi=34;physicalDevice=$false
+    version='9.5 A1A2';appName='뷰어';nativeGraphics=$true;androidApi=34;physicalDevice=$false
     tests=([regex]::Matches([IO.File]::ReadAllText((Join-Path $UiRoot 'ViewerUiTest.java')),'@Test\b')).Count
     passed=$true;checkedAt=(Get-Date).ToString('o');screenshots=(Get-ChildItem (Join-Path $Cache 'output') -Filter '*.png' | ForEach-Object Name)
 }

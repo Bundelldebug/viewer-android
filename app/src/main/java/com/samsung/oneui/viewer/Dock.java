@@ -26,7 +26,7 @@ import android.widget.EditText;
 import android.widget.FrameLayout;
 
 /**
- * Bottom Liquid Glass chrome (9.5 A1A1), laid out like a document browser app on iOS 26:
+ * Bottom Liquid Glass chrome (9.5 A1A2), laid out cleanly for mobile, foldable, and tablet:
  * - phone: a centred floating glass tab pill (최근 항목 · 공유됨 · 둘러보기) with Prism's draggable refracting lens
  * - foldable unfolded: a vertical glass tab pill at the bottom right; the tab names show only while it is pressed
  * - tablet: a text tab pill at the top centre (sidebar button at its left)

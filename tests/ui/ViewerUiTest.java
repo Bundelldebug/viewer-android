@@ -778,16 +778,17 @@ public class ViewerUiTest {
         xxeZip.delete();
 
         // 3. Updater URL allowlist
-        assertEquals("9.5 A1A1", Updater.VERSION);
-        assertTrue(Updater.newer("9.5 A1A1", "9.5.11"));
-        assertTrue(Updater.newer("v9.5-A1A2", Updater.VERSION));
+        assertEquals("9.5 A1A2", Updater.VERSION);
+        assertTrue(Updater.newer("9.5 A1A2", "9.5.11"));
+        assertTrue(Updater.newer("v9.5-A1A3", Updater.VERSION));
         assertFalse(Updater.newer("9.5.12", Updater.VERSION));
         assertEquals("9.5 A1A1", Updater.nextVersion("9.5.11"));
+        assertEquals("9.5 A1A3", Updater.nextVersion(Updater.VERSION));
         assertEquals("9.5 A1B1", Updater.nextVersion("9.5 A1A9"));
-        assertEquals("9.5 A1A1", Updater.displayVersion("v9.5-A1A1"));
-        assertTrue(Updater.isTrustedReleaseUrl("https://github.com/Bundelldebug/viewer-android/releases/download/v9.5.11/SamsungViewer_Android.apk"));
-        assertTrue(Updater.isTrustedReleaseUrl("https://objects.githubusercontent.com/release/SamsungViewer_Android.apk"));
-        assertFalse(Updater.isTrustedReleaseUrl("http://github.com/Bundelldebug/viewer-android/releases/download/v9.5.11/SamsungViewer_Android.apk"));
-        assertFalse(Updater.isTrustedReleaseUrl("https://evil.example.com/SamsungViewer_Android.apk"));
+        assertEquals("9.5 A1A2", Updater.displayVersion("v9.5-A1A2"));
+        assertTrue(Updater.isTrustedReleaseUrl("https://github.com/Bundelldebug/viewer-android/releases/download/v9.5-A1A2/Viewer_Android.apk"));
+        assertTrue(Updater.isTrustedReleaseUrl("https://objects.githubusercontent.com/release/Viewer_Android.apk"));
+        assertFalse(Updater.isTrustedReleaseUrl("http://github.com/Bundelldebug/viewer-android/releases/download/v9.5-A1A2/Viewer_Android.apk"));
+        assertFalse(Updater.isTrustedReleaseUrl("https://evil.example.com/Viewer_Android.apk"));
     }
 }

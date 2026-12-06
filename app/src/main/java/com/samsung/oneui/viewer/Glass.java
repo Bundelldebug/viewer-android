@@ -213,6 +213,13 @@ final class Glass {
                 shadowPaint.clearShadowLayer();
             }
 
+            if (Ui.eStyle) {
+                for (int i = 0; i < 3; i++) {
+                    if (!shapes[i].isEmpty()) M3Expressive.drawSurface(canvas, shapes[i], radii[i], alpha);
+                }
+                return;
+            }
+
             if (Ui.gStyle) {
                 drawGStyle(canvas, host, backdrop);
                 return;

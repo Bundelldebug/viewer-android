@@ -128,17 +128,22 @@ final class Widgets {
             if (header != null) {
                 TextView h = Ui.text(c, header, Ui.gStyle ? 13.5f : 14f, Ui.gStyle ? Ui.semibold : Ui.regular, Ui.text2());
                 h.setPadding(Ui.dp(Ui.gStyle ? 28 : 30), Ui.dp(Ui.gStyle ? 20 : 22), Ui.dp(28), Ui.dp(8));
+                M3Expressive.decorateTitle(h);
                 addView(h, MW);
             } else {
                 View sp = new View(c);
                 addView(sp, new LayoutParams(1, Ui.dp(14)));
             }
-            card = new LinearLayout(c);
-            card.setOrientation(VERTICAL);
-            GradientDrawable cardBg = Ui.round(Ui.card(), Ui.cardRadius());
-            cardBg.setStroke(Math.max(1, Ui.dp(0.6f)), Ui.dark ? 0x18FFFFFF : 0x0E000000);
-            card.setBackground(cardBg);
-            card.setClipToOutline(true);
+            if (Ui.eStyle) {
+                card = new M3Expressive.Segments(c);
+            } else {
+                card = new LinearLayout(c);
+                card.setOrientation(VERTICAL);
+                GradientDrawable cardBg = Ui.round(Ui.card(), Ui.cardRadius());
+                cardBg.setStroke(Math.max(1, Ui.dp(0.6f)), Ui.dark ? 0x18FFFFFF : 0x0E000000);
+                card.setBackground(cardBg);
+                card.setClipToOutline(true);
+            }
             LayoutParams lp = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.leftMargin = lp.rightMargin = Ui.dp(16);
             addView(card, lp);
@@ -146,7 +151,7 @@ final class Widgets {
 
         View row(int icon, int iconColor, String title, String value, boolean chevron, View.OnClickListener click) {
             Context c = getContext();
-            if (rows++ > 0) {
+            if (rows++ > 0 && !Ui.eStyle) {
                 View sep = new View(c);
                 sep.setBackgroundColor(Ui.separator());
                 LayoutParams sl = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, Ui.dp(0.5f)));
@@ -327,6 +332,10 @@ final class Widgets {
 
         @Override protected void onDraw(Canvas c) {
             float pr = Ui.clamp(lens.value, 0f, 1f);
+            if (Ui.eStyle) {
+                M3Expressive.drawSwitch(c, getWidth(), getHeight(), pos, pr);
+                return;
+            }
             float pad = Ui.dpf(2), baseW = Ui.dpf(40), baseH = Ui.dpf(24);
             float cx = pad + baseW * 0.5f + Math.max(0f, getWidth() - baseW - pad * 2f) * Ui.clamp(pos, 0f, 1f);
             float sc = Ui.lerp(1f, 1.40f, pr);
@@ -430,6 +439,11 @@ final class Widgets {
         @Override protected void onDraw(Canvas c) {
             float l = lens.value;
             float cx = pad() + (getWidth() - pad() * 2) * value, cy = getHeight() / 2f;
+            if (Ui.eStyle) {
+                M3Expressive.drawSlider(c, pad(), getWidth() - pad(), cy, value, l,
+                        M3Expressive.surfaceHigh(), M3Expressive.base(M3Expressive.BLUE));
+                return;
+            }
             if (Ui.gStyle) {
                 float half = Ui.dpf(Ui.lerp(2.5f, 6.5f, l));
                 r.set(pad(), cy - half, getWidth() - pad(), cy + half);

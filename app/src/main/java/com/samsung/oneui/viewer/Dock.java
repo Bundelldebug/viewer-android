@@ -617,7 +617,14 @@ final class Dock extends FrameLayout {
         float ta = tabsA();
         if (ta > 0.01f && !lens.isEmpty()) {
             float r = Math.min(lens.width(), lens.height()) / 2f;
-            if (Ui.gStyle) {
+            if (Ui.eStyle) {
+                fill.setShader(M3Expressive.shader(selected, lens.left, lens.top, lens.right, lens.bottom));
+                fill.setColor(0xFFFFFFFF);
+                fill.setAlpha(Math.round(255 * ta));
+                canvas.drawRoundRect(lens, r, r, fill);
+                fill.setShader(null);
+                fill.setAlpha(255);
+            } else if (Ui.gStyle) {
                 fill.setColor(Ui.alpha(Ui.dark ? 0x29FFFFFF : 0x14000000, ta));
                 canvas.drawRoundRect(lens, r, r, fill);
             } else {
@@ -642,7 +649,7 @@ final class Dock extends FrameLayout {
             lensClipPath.addRoundRect(lens, lr, lr, Path.Direction.CW);
             canvas.save();
             canvas.clipPath(lensClipPath);
-            drawTabs(canvas, Ui.ACCENT, true);
+            drawTabs(canvas, Ui.eStyle ? M3Expressive.ink(selected) : Ui.ACCENT, true);
             canvas.restore();
         }
         drawSearchGlyphs(canvas);

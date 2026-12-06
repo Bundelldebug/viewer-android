@@ -1482,17 +1482,25 @@ public final class MainActivity extends Activity implements Dock.Listener, Heade
                 .putBoolean("dark_theme", "dark".equals(mode))
                 .apply();
         recreateChromeForTheme();
+        ViewerWidget.updateAll(this);
     }
 
     void pickStyle(View v) {
         List<GlassMenu.Entry> list = Arrays.asList(
-                new GlassMenu.Entry("A 스타일 (글래스 굴절)", Icons.VIEW, !Ui.gStyle, () -> {
+                new GlassMenu.Entry("A 스타일 (글래스 굴절)", Icons.VIEW, !Ui.gStyle && !Ui.eStyle, () -> {
                     prefs.edit().putString("app_style", "prism").apply();
                     recreateChromeForTheme();
+                    ViewerWidget.updateAll(this);
                 }).checkable(),
-                new GlassMenu.Entry("G 스타일 (프로스트 블러)", Icons.SHAPES, Ui.gStyle, () -> {
+                new GlassMenu.Entry("G 스타일 (프로스트 블러)", Icons.SHAPES, Ui.gStyle && !Ui.eStyle, () -> {
                     prefs.edit().putString("app_style", "oneui").apply();
                     recreateChromeForTheme();
+                    ViewerWidget.updateAll(this);
+                }).checkable(),
+                new GlassMenu.Entry("안드로이드 스타일", Icons.SHAPES, Ui.eStyle, () -> {
+                    prefs.edit().putString("app_style", "google").apply();
+                    recreateChromeForTheme();
+                    ViewerWidget.updateAll(this);
                 }).checkable()
         );
         GlassMenu.sheet(this, anchorForView(v), "앱 디자인 스타일", list);

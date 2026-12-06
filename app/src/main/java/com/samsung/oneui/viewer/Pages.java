@@ -727,7 +727,7 @@ final class Pages {
             String themeLabel = "dark".equals(curTheme) ? "다크" : ("light".equals(curTheme) ? "라이트" : "시스템 설정");
             app.row(Icons.APPEARANCE, Ui.ACCENT, "테마", themeLabel, true, v -> main.pickTheme(v));
 
-            app.row(Icons.SHAPES, 0xFF7B61FF, "앱 스타일", Ui.gStyle ? "G 스타일" : "A 스타일", true, v -> main.pickStyle(v));
+            app.row(Icons.SHAPES, 0xFF7B61FF, "앱 스타일", Ui.eStyle ? "안드로이드 스타일" : (Ui.gStyle ? "G 스타일" : "A 스타일"), true, v -> main.pickStyle(v));
 
             String ak = Ui.accentKey(p);
             String aName = Ui.ACCENT_NAMES[0];

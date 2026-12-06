@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">뷰어</string>
+    <string name="widget_viewer_full">뷰어 · 최근 문서 (4×2)</string>
+    <string name="widget_viewer_quick">뷰어 · 빠른 열기 &amp; 스캔 (4×1)</string>
+    <string name="widget_viewer_compact">뷰어 · 문서 요약 (2×2)</string>
 </resources>

@@ -54,6 +54,7 @@ final class Ui {
     static float glassT = 0.5f;
     static boolean unfoldTablet;
     static boolean gStyle;
+    static boolean eStyle;
 
     static String accentKey(SharedPreferences p) { return p.getString("accent_color", "blue"); }
 
@@ -77,24 +78,32 @@ final class Ui {
         fontScale = Math.min(1.4f, c.getResources().getConfiguration().fontScale);
         screenW = c.getResources().getDisplayMetrics().widthPixels;
         screenH = c.getResources().getDisplayMetrics().heightPixels;
+        String appStyle = p.getString("app_style", "prism");
+        eStyle = "google".equals(appStyle);
+        gStyle = "oneui".equals(appStyle) || eStyle;
         if (p.contains("theme")) {
             String theme = p.getString("theme", "system");
             if ("dark".equals(theme)) dark = true;
             else if ("light".equals(theme)) dark = false;
+            else if (eStyle) dark = true;
             else dark = (c.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
         } else {
-            // Backward compatibility with previous Viewer prefs (system_theme / dark_theme)
             boolean sys = p.getBoolean("system_theme", true);
-            dark = sys
+            dark = eStyle ? true : (sys
                     ? (c.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
-                    : p.getBoolean("dark_theme", true);
+                    : p.getBoolean("dark_theme", true));
         }
         glass = p.getBoolean("glass", true);
         glassT = clamp(p.getFloat("glass_t", 0.5f), 0f, 1f);
         unfoldTablet = "tablet".equals(p.getString("unfold_ui", "fold"));
-        gStyle = "oneui".equals(p.getString("app_style", "prism"));
-        ACCENT = resolveAccent(c, accentKey(p));
+        ACCENT = eStyle ? (dark ? 0xFFA8C7FA : 0xFF1A73E8) : resolveAccent(c, accentKey(p));
         Typeface base = Typeface.SANS_SERIF;
+        if (eStyle) {
+            try {
+                Typeface g = Typeface.create("google-sans-flex", Typeface.NORMAL);
+                if (g != null && !g.equals(Typeface.DEFAULT)) base = g;
+            } catch (Throwable ignored) {}
+        }
         if (Build.VERSION.SDK_INT >= 28) {
             regular = Typeface.create(base, 400, false);
             medium = Typeface.create(base, 500, false);
@@ -126,20 +135,20 @@ final class Ui {
         return minD >= 600 && (maxD / Math.max(1f, minD)) <= 1.45f;
     }
 
-    // ---- Style A & G palette ----
-    static int bg() { return dark ? (gStyle ? 0xFF010102 : 0xFF000000) : (gStyle ? 0xFFF2F2F5 : 0xFFFFFFFF); }
-    static int groupedBg() { return dark ? (gStyle ? 0xFF010102 : 0xFF000000) : (gStyle ? 0xFFF2F2F5 : 0xFFF2F2F7); }
-    static int card() { return dark ? (gStyle ? 0xFF17171A : 0xFF1C1C1E) : 0xFFFFFFFF; }
-    static int text() { return dark ? (gStyle ? 0xFFFCFCFF : 0xFFFFFFFF) : (gStyle ? 0xFF010102 : 0xFF000000); }
-    static int text2() { return dark ? (gStyle ? 0xFF99999E : 0x99EBEBF5) : (gStyle ? 0xFF77777A : 0x993C3C43); }
+    // ---- Style A, G & Android (E) palette ----
+    static int bg() { return eStyle ? (dark ? 0xFF111318 : 0xFFF8F9FA) : (dark ? (gStyle ? 0xFF010102 : 0xFF000000) : (gStyle ? 0xFFF2F2F5 : 0xFFFFFFFF)); }
+    static int groupedBg() { return eStyle ? (dark ? 0xFF111318 : 0xFFF8F9FA) : (dark ? (gStyle ? 0xFF010102 : 0xFF000000) : (gStyle ? 0xFFF2F2F5 : 0xFFF2F2F7)); }
+    static int card() { return eStyle ? (dark ? 0xFF1D2026 : 0xFFFFFFFF) : (dark ? (gStyle ? 0xFF17171A : 0xFF1C1C1E) : 0xFFFFFFFF); }
+    static int text() { return eStyle ? (dark ? 0xFFE3E7EE : 0xFF1A1C1E) : (dark ? (gStyle ? 0xFFFCFCFF : 0xFFFFFFFF) : (gStyle ? 0xFF010102 : 0xFF000000)); }
+    static int text2() { return eStyle ? (dark ? 0xFFA2ABB8 : 0xFF5F6368) : (dark ? (gStyle ? 0xFF99999E : 0x99EBEBF5) : (gStyle ? 0xFF77777A : 0x993C3C43)); }
     static int text3() { return dark ? 0x66EBEBF5 : 0x4D3C3C43; }
-    static int chip() { return dark ? (gStyle ? 0xFF252528 : 0xFF1C1C1E) : (gStyle ? 0xFFE8E8ED : 0xFFF2F1F6); }
+    static int chip() { return eStyle ? (dark ? 0xFF282C34 : 0xFFE8EAED) : (dark ? (gStyle ? 0xFF252528 : 0xFF1C1C1E) : (gStyle ? 0xFFE8E8ED : 0xFFF2F1F6)); }
     static int separator() { return dark ? (gStyle ? 0x1EFFFFFF : 0x33FFFFFF) : (gStyle ? 0x10000000 : 0x1F000000); }
     static int placeholder() { return dark ? 0xFF2C2C2E : 0xFFE9E9EE; }
-    static int glassTint() { return dark ? 0x5C1C1C1E : 0x5CFAFAFC; }
-    static int glassStroke() { return dark ? 0x33FFFFFF : 0x24000000; }
+    static int glassTint() { return eStyle ? (dark ? 0xEE1D2026 : 0xF0FFFFFF) : (dark ? 0x5C1C1C1E : 0x5CFAFAFC); }
+    static int glassStroke() { return eStyle ? (dark ? 0x28A8C7FA : 0x1F1A73E8) : (dark ? 0x33FFFFFF : 0x24000000); }
     static int gStroke() { return dark ? 0x1FFFFFFF : 0x12000000; }
-    static float cardRadius() { return gStyle ? 26f : 18f; }
+    static float cardRadius() { return eStyle ? 28f : (gStyle ? 26f : 18f); }
 
     static int gTint(int t) {
         int a = t >>> 24;
